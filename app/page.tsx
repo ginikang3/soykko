@@ -1,100 +1,91 @@
-import Image from "next/image";
+import Link from 'next/link';
+
+// 데이터: 스페인어 현지화 적용
+const projects = [
+  {
+    title: "Nombre Coreano",
+    description: "¿Cuál sería mi nombre coreano? Generador de nombres",
+    url: "https://nombre-coreano.vercel.app",
+    emoji: "🇰🇷"
+  },
+  {
+    title: "Cosmetic Portal",
+    description: "Cosméticos recomendados por Soykko ¡Cupón 5% desc!",
+    url: "https://cosmetic-portal.vercel.app",
+    emoji: "💄"
+  },
+  {
+    title: "Seoul Travel Calc",
+    description: "Calcula el presupuesto de tu viaje a Seúl",
+    url: "https://seoul-travel-calc.vercel.app",
+    emoji: "💰"
+  },
+  {
+    title: "Mundial Latino",
+    description: "¿Cuál es el favorito de los latinos? ¡Vota ya!",
+    url: "https://latin-worldcup.vercel.app",
+    emoji: "🏆"
+  },
+  {
+    title: "Simri (Test psicológico)",
+    description: "Descubre tu personalidad con este test",
+    url: "https://simri.lat",
+    emoji: "🧠"
+  },
+  {
+    title: "Soykko Booth",
+    description: "Un espacio especial para guardar tus recuerdos",
+    url: "https://snapi.lat",
+    emoji: "📸"
+  },
+  {
+    title: "Noticias Falsas",
+    description: "Crea noticias falsas para bromear con tus amigos",
+    url: "https://latam-en-vivo.online",
+    emoji: "📰"
+  }
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gray-50 text-black px-6 py-12 flex flex-col items-center font-sans">
+      {/* Sección de perfil */}
+      <header className="text-center mb-10">
+        <div className="w-24 h-24 bg-zinc-900 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+          S
         </div>
+        <h1 className="text-3xl font-black tracking-tighter uppercase">soykko</h1>
+        <p className="text-gray-500 text-sm mt-2 font-medium">Mis proyectos y servicios</p>
+      </header>
+
+      {/* Lista de enlaces */}
+      <main className="w-full max-w-md flex flex-col gap-4">
+        {projects.map((project, idx) => (
+          <Link
+            key={idx}
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center p-5 bg-white border border-gray-200 rounded-2xl shadow-sm hover:border-zinc-800 hover:shadow-md transition-all active:scale-[0.97]"
+          >
+            <div className="text-3xl mr-5 group-hover:scale-110 transition-transform">
+              {project.emoji}
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-lg leading-tight group-hover:text-zinc-800">
+                {project.title}
+              </span>
+              <span className="text-xs text-gray-500 mt-1 leading-snug">
+                {project.description}
+              </span>
+            </div>
+          </Link>
+        ))}
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="mt-auto pt-16 text-[10px] text-gray-400 tracking-[0.2em] font-bold uppercase">
+        © 2026 SOYKKO
       </footer>
     </div>
   );
