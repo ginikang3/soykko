@@ -81,6 +81,19 @@ export default function Home() {
             </div>
           </Link>
         ))}
+
+        {/* 웹사이트 제작 문의 섹션 */}
+        <div className="mt-4 p-5 bg-zinc-100 border border-zinc-200 rounded-2xl text-center">
+          <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mb-1">
+            Contacto para creación de sitios web
+          </p>
+          <a 
+            href="mailto:kangsyoutube@naver.com" 
+            className="text-sm font-bold text-zinc-900 hover:underline"
+          >
+            kangsyoutube@naver.com
+          </a>
+        </div>
       </main>
 
       {/* Footer */}
